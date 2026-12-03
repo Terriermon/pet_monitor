@@ -1,0 +1,24 @@
+name: pet_monitor
+description: Pet Monitor native application
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+environment:
+  sdk: '>=3.12.1 <4.0.0'
+dependencies:
+  flutter_webrtc: 1.6.0
+  path_provider: ^2.1.6
+  crypto: ^3.0.8
+  shelf: ^1.4.2
+  monitor_protocol: ^0.1.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/web/index.html
+    - assets/web/assets/

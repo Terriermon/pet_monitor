@@ -1,0 +1,57 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: pnpm/action-setup@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.1'
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: extractions/setup-just@v3
+      - run: just bootstrap
+      - run: just check-generated
+      - run: just lint
+      - run: just test
+      - run: just test-media-web
+      - run: just copy-web
+      - run: just build-android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-and-debug-apk
+          path: |
+            apps/web_app/dist/
+            apps/flutter_app/build/app/outputs/flutter-apk/app-debug.apk
+  platform-smoke:
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            target: ios --debug --no-codesign
+          - runner: macos-latest
+            target: macos --debug
+          - runner: windows-latest
+            target: windows --debug
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.1'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build ${{ matrix.target }} --no-pub
+        working-directory: apps/flutter_app

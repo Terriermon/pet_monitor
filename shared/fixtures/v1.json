@@ -1,0 +1,905 @@
+[
+  {
+    "name": "pairing QR",
+    "schema": "PairingQr",
+    "value": {
+      "v": 1,
+      "deviceId": "host",
+      "name": "客厅",
+      "baseUrl": "https://monitor.example",
+      "pairingToken": "synthetic-credential-0123456789",
+      "expiresAt": 1796300000000
+    }
+  },
+  {
+    "name": "pairing missing identity",
+    "schema": "PairingQr",
+    "value": {
+      "v": 1,
+      "name": "客厅",
+      "baseUrl": "https://monitor.example",
+      "pairingToken": "synthetic-credential-0123456789",
+      "expiresAt": 1796300000000
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "pairing insecure URL",
+    "schema": "PairingQr",
+    "value": {
+      "v": 1,
+      "deviceId": "host",
+      "name": "客厅",
+      "baseUrl": "http://host",
+      "pairingToken": "synthetic-credential-0123456789",
+      "expiresAt": 1796300000000
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "device state with extension",
+    "schema": "DeviceState",
+    "value": {
+      "service": "running",
+      "media": "connected",
+      "network": "wifi",
+      "thermal": "unknown",
+      "updatedAt": 1796300000000,
+      "futureFlag": true
+    }
+  },
+  {
+    "name": "invalid battery",
+    "schema": "DeviceState",
+    "value": {
+      "service": "running",
+      "media": "connected",
+      "network": "wifi",
+      "thermal": "unknown",
+      "updatedAt": 1796300000000,
+      "futureFlag": true,
+      "batteryPercent": 101
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "device with independent epochs",
+    "schema": "Device",
+    "value": {
+      "v": 1,
+      "deviceId": "host",
+      "name": "客厅",
+      "runtimeId": "boot",
+      "serverEpoch": "store",
+      "capabilities": {
+        "video": true,
+        "audio": true,
+        "talk": false,
+        "capture": true,
+        "switchCamera": true
+      }
+    }
+  },
+  {
+    "name": "native pairing",
+    "schema": "PairingRequest",
+    "value": {
+      "pairingToken": "synthetic-credential-0123456789",
+      "viewerId": "viewer",
+      "name": "phone",
+      "transport": "native"
+    }
+  },
+  {
+    "name": "browser grant",
+    "schema": "PairingGrant",
+    "value": {
+      "transport": "browser",
+      "role": "viewer",
+      "csrfToken": "synthetic-credential-0123456789"
+    }
+  },
+  {
+    "name": "native grant",
+    "schema": "PairingGrant",
+    "value": {
+      "transport": "native",
+      "role": "viewer",
+      "credential": "synthetic-credential-0123456789"
+    }
+  },
+  {
+    "name": "browser cookie session",
+    "schema": "SessionRequest",
+    "value": {
+      "transport": "browser"
+    }
+  },
+  {
+    "name": "native needs credential",
+    "schema": "SessionRequest",
+    "value": {
+      "transport": "native"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "short native token",
+    "schema": "SessionReply",
+    "value": {
+      "transport": "native",
+      "expiresAt": 100,
+      "token": "synthetic-credential-0123456789"
+    }
+  },
+  {
+    "name": "snapshot",
+    "schema": "Snapshot",
+    "value": {
+      "serverEpoch": "store",
+      "snapshotSeq": "9007199254740993",
+      "events": [
+        {
+          "id": "ev-1",
+          "type": "power.lost",
+          "seq": "9007199254740993",
+          "occurredAt": 44,
+          "payload": {
+            "source": "battery"
+          }
+        }
+      ],
+      "recordings": []
+    }
+  },
+  {
+    "name": "page",
+    "schema": "EventPage",
+    "value": {
+      "serverEpoch": "store",
+      "watermark": "9007199254740993",
+      "events": [
+        {
+          "id": "ev-1",
+          "type": "power.lost",
+          "seq": "9007199254740993",
+          "occurredAt": 44,
+          "payload": {
+            "source": "battery"
+          }
+        }
+      ],
+      "hasMore": false
+    }
+  },
+  {
+    "name": "numeric event seq",
+    "schema": "Event",
+    "value": {
+      "id": "ev-1",
+      "type": "power.lost",
+      "seq": 123,
+      "occurredAt": 44,
+      "payload": {
+        "source": "battery"
+      }
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "auth",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "auth",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "token": "synthetic-credential-0123456789"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "auth.ok",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "auth.ok",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "deviceId": "host",
+        "runtimeId": "boot",
+        "serverEpoch": "store",
+        "role": "viewer",
+        "capabilities": {
+          "video": true,
+          "audio": true,
+          "talk": false,
+          "capture": true,
+          "switchCamera": true
+        }
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "ping",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "ping",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "nonce": "n"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "pong",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "pong",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "nonce": "n"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "monitor.start",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "monitor.start",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "video": true,
+        "audio": true,
+        "profile": "balanced"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "device.state",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "device.state",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "service": "running",
+        "media": "connected",
+        "network": "wifi",
+        "thermal": "unknown",
+        "updatedAt": 1796300000000,
+        "futureFlag": true
+      }
+    }
+  },
+  {
+    "name": "event.append",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.append",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "event": {
+          "id": "ev-1",
+          "type": "power.lost",
+          "seq": "9007199254740993",
+          "occurredAt": 44,
+          "payload": {
+            "source": "battery"
+          }
+        },
+        "serverEpoch": "store"
+      }
+    }
+  },
+  {
+    "name": "event.sync",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.sync",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "afterSeq": "0",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "event.batch",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.batch",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "events": [
+          {
+            "id": "ev-1",
+            "type": "power.lost",
+            "seq": "9007199254740993",
+            "occurredAt": 44,
+            "payload": {
+              "source": "battery"
+            }
+          }
+        ],
+        "watermark": "9007199254740993",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "event.syncEnd",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.syncEnd",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "watermark": "9007199254740993",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "event.ack",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "9007199254740993",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "event.resetRequired",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.resetRequired",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "oldestSeq": "9007199254740993",
+        "reason": "pruned",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    }
+  },
+  {
+    "name": "error",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "error",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "code": "FORBIDDEN",
+        "message": "权限不足",
+        "retryable": false
+      }
+    }
+  },
+  {
+    "name": "monitor.started 28",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "monitor.started",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {},
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "monitor.stop 29",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "monitor.stop",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "reason": "viewer exit"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "monitor.stopped 30",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "monitor.stopped",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "reason": "stopped"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "rtc.offer 31",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "rtc.answer 32",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.answer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "rtc.candidate 33",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.candidate",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "candidate": "candidate:fixture",
+        "sdpMid": "0",
+        "sdpMLineIndex": 0
+      },
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "rtc.candidate 34",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.candidate",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "candidate": null
+      },
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "rtc.restart 35",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.restart",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "reason": "network changed"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "camera.switch 36",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "camera.switch",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "facing": "back"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "camera.switched 37",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "camera.switched",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "facing": "back"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "camera.capture 38",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "camera.capture",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {},
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "camera.captured 39",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "camera.captured",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "snapshotId": "snap"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "audio.talk 40",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "audio.talk",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "enabled": true
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "audio.talked 41",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "audio.talked",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "enabled": true
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    }
+  },
+  {
+    "name": "old version",
+    "schema": "Message",
+    "value": {
+      "v": 2,
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    },
+    "error": "PROTOCOL_UNSUPPORTED"
+  },
+  {
+    "name": "missing generation",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "zero generation",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 0
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "unknown command",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "constructor",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    },
+    "error": "UNKNOWN_COMMAND"
+  },
+  {
+    "name": "missing sdp",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {},
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "wrong sdp type",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": 123
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "malformed version",
+    "schema": "Message",
+    "value": {
+      "v": "1",
+      "type": "rtc.offer",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "sdp": "v=0"
+      },
+      "requestId": "req-1",
+      "sessionId": "session-1",
+      "generation": 2
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence '01'",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "01",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence '-1'",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "-1",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence '1e3'",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "1e3",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence '1.0'",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "1.0",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence ''",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence '1\\n'",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": "1\n",
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence 123",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": 123,
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid sequence None",
+    "schema": "Message",
+    "value": {
+      "v": 1,
+      "type": "event.ack",
+      "id": "msg-1",
+      "ts": 1796300000000,
+      "payload": {
+        "lastSeq": null,
+        "serverEpoch": "store"
+      },
+      "requestId": "req-1"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "invalid JSON",
+    "schema": "Message",
+    "wire": "[",
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "browser payload omits persistent secrets",
+    "schema": "PairingGrant",
+    "value": {
+      "transport": "browser",
+      "role": "viewer",
+      "csrfToken": "synthetic-credential-0123456789",
+      "credential": "synthetic-credential-0123456789"
+    },
+    "error": "INVALID_MESSAGE"
+  },
+  {
+    "name": "browser session excludes bearer token",
+    "schema": "SessionReply",
+    "value": {
+      "transport": "browser",
+      "csrfToken": "synthetic-credential-0123456789",
+      "expiresAt": 10,
+      "token": "synthetic-credential-0123456789"
+    },
+    "error": "INVALID_MESSAGE"
+  }
+]

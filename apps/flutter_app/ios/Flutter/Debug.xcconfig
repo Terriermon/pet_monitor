@@ -1,0 +1,7 @@
+#include "Generated.xcconfig"
+
+// Flutter's simulator framework uses arm64 on both arm64 and arm64e hosts.
+SIM_ARCH_arm64 = arm64
+SIM_ARCH_arm64e = arm64
+SIM_ARCH_x86_64 = x86_64
+ARCHS[sdk=iphonesimulator*] = $(SIM_ARCH_$(NATIVE_ARCH_ACTUAL))

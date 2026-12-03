@@ -1,0 +1,7 @@
+name: monitor_protocol
+description: Pet Monitor HTTP and WebSocket wire types and validation.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: '>=3.12.1 <4.0.0'

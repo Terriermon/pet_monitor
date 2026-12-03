@@ -1,0 +1,2110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pet Monitor protocol v1",
+  "definitions": {
+    "Version": {
+      "const": 1
+    },
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "Seq": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "Timestamp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "Flag": {
+      "type": "boolean"
+    },
+    "Label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "Text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "Credential": {
+      "type": "string",
+      "minLength": 22,
+      "maxLength": 2048
+    },
+    "HttpsUrl": {
+      "type": "string",
+      "minLength": 9,
+      "maxLength": 2048,
+      "pattern": "^https://[^/\\s?#]+"
+    },
+    "Percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "Bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Role": {
+      "type": "string",
+      "enum": [
+        "viewer",
+        "operator"
+      ]
+    },
+    "Profile": {
+      "type": "string",
+      "enum": [
+        "high",
+        "balanced",
+        "saver",
+        "emergency"
+      ]
+    },
+    "Facing": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back"
+      ]
+    },
+    "HostState": {
+      "type": "string",
+      "enum": [
+        "stopped",
+        "starting",
+        "running",
+        "degraded",
+        "failed"
+      ]
+    },
+    "Network": {
+      "type": "string",
+      "enum": [
+        "wifi",
+        "cellular",
+        "offline",
+        "other",
+        "unknown"
+      ]
+    },
+    "Thermal": {
+      "type": "string",
+      "enum": [
+        "nominal",
+        "moderate",
+        "severe",
+        "critical",
+        "unknown"
+      ]
+    },
+    "MediaState": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "negotiating",
+        "connected",
+        "recovering",
+        "failed",
+        "closing"
+      ]
+    },
+    "Data": {
+      "type": "object"
+    },
+    "Empty": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "NullValue": {
+      "type": "null"
+    },
+    "PairingQr": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "deviceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        },
+        "baseUrl": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "pairingToken": {
+          "$ref": "#/definitions/Credential"
+        },
+        "expiresAt": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "serverFingerprint": {
+          "$ref": "#/definitions/Text"
+        }
+      },
+      "required": [
+        "v",
+        "deviceId",
+        "name",
+        "baseUrl",
+        "pairingToken",
+        "expiresAt"
+      ]
+    },
+    "Transport": {
+      "type": "string",
+      "enum": [
+        "native",
+        "browser"
+      ]
+    },
+    "PairingRequest": {
+      "type": "object",
+      "properties": {
+        "pairingToken": {
+          "$ref": "#/definitions/Credential"
+        },
+        "viewerId": {
+          "$ref": "#/definitions/Id"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        },
+        "transport": {
+          "$ref": "#/definitions/Transport"
+        }
+      },
+      "required": [
+        "pairingToken",
+        "viewerId",
+        "name",
+        "transport"
+      ]
+    },
+    "NativeGrant": {
+      "type": "object",
+      "properties": {
+        "transport": {
+          "$ref": "#/definitions/Native"
+        },
+        "role": {
+          "$ref": "#/definitions/Role"
+        },
+        "credential": {
+          "$ref": "#/definitions/Credential"
+        }
+      },
+      "required": [
+        "transport",
+        "role",
+        "credential"
+      ]
+    },
+    "BrowserGrant": {
+      "type": "object",
+      "properties": {
+        "transport": {
+          "$ref": "#/definitions/Browser"
+        },
+        "role": {
+          "$ref": "#/definitions/Role"
+        },
+        "csrfToken": {
+          "$ref": "#/definitions/Credential"
+        }
+      },
+      "required": [
+        "transport",
+        "role",
+        "csrfToken"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "credential"
+            ]
+          },
+          {
+            "required": [
+              "token"
+            ]
+          }
+        ]
+      }
+    },
+    "Native": {
+      "const": "native"
+    },
+    "Browser": {
+      "const": "browser"
+    },
+    "PairingGrant": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/NativeGrant"
+        },
+        {
+          "$ref": "#/definitions/BrowserGrant"
+        }
+      ]
+    },
+    "SessionRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/NativeSessionRequest"
+        },
+        {
+          "$ref": "#/definitions/BrowserSessionRequest"
+        }
+      ]
+    },
+    "NativeSessionRequest": {
+      "type": "object",
+      "properties": {
+        "transport": {
+          "$ref": "#/definitions/Native"
+        },
+        "credential": {
+          "$ref": "#/definitions/Credential"
+        }
+      },
+      "required": [
+        "transport",
+        "credential"
+      ]
+    },
+    "BrowserSessionRequest": {
+      "type": "object",
+      "properties": {
+        "transport": {
+          "$ref": "#/definitions/Browser"
+        }
+      },
+      "required": [
+        "transport"
+      ]
+    },
+    "SessionReply": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/NativeSession"
+        },
+        {
+          "$ref": "#/definitions/BrowserSession"
+        }
+      ]
+    },
+    "NativeSession": {
+      "type": "object",
+      "properties": {
+        "transport": {
+          "$ref": "#/definitions/Native"
+        },
+        "token": {
+          "$ref": "#/definitions/Credential"
+        },
+        "expiresAt": {
+          "$ref": "#/definitions/Timestamp"
+        }
+      },
+      "required": [
+        "transport",
+        "token",
+        "expiresAt"
+      ]
+    },
+    "BrowserSession": {
+      "type": "object",
+      "properties": {
+        "transport": {
+          "$ref": "#/definitions/Browser"
+        },
+        "expiresAt": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "csrfToken": {
+          "$ref": "#/definitions/Credential"
+        }
+      },
+      "required": [
+        "transport",
+        "expiresAt",
+        "csrfToken"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "credential"
+            ]
+          },
+          {
+            "required": [
+              "token"
+            ]
+          }
+        ]
+      }
+    },
+    "Capabilities": {
+      "type": "object",
+      "properties": {
+        "video": {
+          "$ref": "#/definitions/Flag"
+        },
+        "audio": {
+          "$ref": "#/definitions/Flag"
+        },
+        "talk": {
+          "$ref": "#/definitions/Flag"
+        },
+        "capture": {
+          "$ref": "#/definitions/Flag"
+        },
+        "switchCamera": {
+          "$ref": "#/definitions/Flag"
+        },
+        "events": {
+          "$ref": "#/definitions/Flag"
+        },
+        "recordings": {
+          "$ref": "#/definitions/Flag"
+        }
+      },
+      "required": [
+        "video",
+        "audio",
+        "talk",
+        "capture",
+        "switchCamera"
+      ]
+    },
+    "Device": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "deviceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "name": {
+          "$ref": "#/definitions/Label"
+        },
+        "runtimeId": {
+          "$ref": "#/definitions/Id"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        },
+        "capabilities": {
+          "$ref": "#/definitions/Capabilities"
+        }
+      },
+      "required": [
+        "v",
+        "deviceId",
+        "name",
+        "runtimeId",
+        "serverEpoch",
+        "capabilities"
+      ]
+    },
+    "Reachability": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "unavailable",
+        "reachable"
+      ]
+    },
+    "Signaling": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "connecting",
+        "authenticating",
+        "ready",
+        "reconnecting"
+      ]
+    },
+    "DeviceState": {
+      "type": "object",
+      "properties": {
+        "reachability": {
+          "$ref": "#/definitions/Reachability"
+        },
+        "signaling": {
+          "$ref": "#/definitions/Signaling"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "service": {
+          "$ref": "#/definitions/HostState"
+        },
+        "media": {
+          "$ref": "#/definitions/MediaState"
+        },
+        "network": {
+          "$ref": "#/definitions/Network"
+        },
+        "thermal": {
+          "$ref": "#/definitions/Thermal"
+        },
+        "charging": {
+          "$ref": "#/definitions/Flag"
+        },
+        "batteryPercent": {
+          "$ref": "#/definitions/Percent"
+        }
+      },
+      "required": [
+        "updatedAt",
+        "service",
+        "media",
+        "network",
+        "thermal"
+      ]
+    },
+    "Health": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "ok": {
+          "$ref": "#/definitions/Flag"
+        }
+      },
+      "required": [
+        "v",
+        "ok"
+      ]
+    },
+    "ErrorCode": {
+      "type": "string",
+      "enum": [
+        "INVALID_MESSAGE",
+        "UNKNOWN_COMMAND",
+        "AUTH_REQUIRED",
+        "TOKEN_EXPIRED",
+        "FORBIDDEN",
+        "PAIRING_INVALID",
+        "DEVICE_BUSY",
+        "SESSION_CONFLICT",
+        "SESSION_NOT_FOUND",
+        "FILE_NOT_FOUND",
+        "PROTOCOL_UNSUPPORTED",
+        "RESET_REQUIRED",
+        "CAMERA_UNAVAILABLE",
+        "MEDIA_FAILED",
+        "RATE_LIMITED",
+        "STORAGE_FULL",
+        "MESSAGE_TOO_LARGE",
+        "RANGE_INVALID"
+      ]
+    },
+    "ErrorBody": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/ErrorCode"
+        },
+        "message": {
+          "$ref": "#/definitions/Text"
+        },
+        "retryable": {
+          "$ref": "#/definitions/Flag"
+        },
+        "retryAfterMs": {
+          "$ref": "#/definitions/Bytes"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ]
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "seq": {
+          "$ref": "#/definitions/Seq"
+        },
+        "type": {
+          "$ref": "#/definitions/Label"
+        },
+        "occurredAt": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/Data"
+        }
+      },
+      "required": [
+        "id",
+        "seq",
+        "type",
+        "occurredAt",
+        "payload"
+      ]
+    },
+    "Events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Event"
+      },
+      "maxItems": 200
+    },
+    "Recording": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "startedAt": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "endedAt": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "sizeBytes": {
+          "$ref": "#/definitions/Bytes"
+        },
+        "eventId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "id",
+        "startedAt",
+        "endedAt",
+        "sizeBytes"
+      ]
+    },
+    "Recordings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Recording"
+      },
+      "maxItems": 200
+    },
+    "RecordingPage": {
+      "type": "object",
+      "properties": {
+        "recordings": {
+          "$ref": "#/definitions/Recordings"
+        },
+        "nextCursor": {
+          "$ref": "#/definitions/Label"
+        }
+      },
+      "required": [
+        "recordings"
+      ]
+    },
+    "EventPage": {
+      "type": "object",
+      "properties": {
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        },
+        "events": {
+          "$ref": "#/definitions/Events"
+        },
+        "watermark": {
+          "$ref": "#/definitions/Seq"
+        },
+        "hasMore": {
+          "$ref": "#/definitions/Flag"
+        }
+      },
+      "required": [
+        "serverEpoch",
+        "events",
+        "watermark",
+        "hasMore"
+      ]
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        },
+        "snapshotSeq": {
+          "$ref": "#/definitions/Seq"
+        },
+        "events": {
+          "$ref": "#/definitions/SnapshotEvents"
+        },
+        "recordings": {
+          "$ref": "#/definitions/SnapshotRecordings"
+        }
+      },
+      "required": [
+        "serverEpoch",
+        "snapshotSeq",
+        "events",
+        "recordings"
+      ]
+    },
+    "SnapshotEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Event"
+      },
+      "maxItems": 100000
+    },
+    "SnapshotRecordings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Recording"
+      },
+      "maxItems": 100000
+    },
+    "Sdp": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536
+    },
+    "IceLine": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "CandidateValue": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/IceLine"
+        },
+        {
+          "$ref": "#/definitions/NullValue"
+        }
+      ]
+    },
+    "Mid": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/Label"
+        },
+        {
+          "$ref": "#/definitions/NullValue"
+        }
+      ]
+    },
+    "MLine": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "LineIndex": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/MLine"
+        },
+        {
+          "$ref": "#/definitions/NullValue"
+        }
+      ]
+    },
+    "AuthMessageType": {
+      "const": "auth"
+    },
+    "AuthMessagePayload": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "$ref": "#/definitions/Credential"
+        }
+      },
+      "required": []
+    },
+    "AuthMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/AuthMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/AuthMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "AuthOkMessageType": {
+      "const": "auth.ok"
+    },
+    "AuthOkMessagePayload": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "runtimeId": {
+          "$ref": "#/definitions/Id"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        },
+        "role": {
+          "$ref": "#/definitions/Role"
+        },
+        "capabilities": {
+          "$ref": "#/definitions/Capabilities"
+        }
+      },
+      "required": [
+        "deviceId",
+        "runtimeId",
+        "serverEpoch",
+        "role",
+        "capabilities"
+      ]
+    },
+    "AuthOkMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/AuthOkMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/AuthOkMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "PingMessageType": {
+      "const": "ping"
+    },
+    "PingMessagePayload": {
+      "type": "object",
+      "properties": {
+        "nonce": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "nonce"
+      ]
+    },
+    "PingMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/PingMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/PingMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "PongMessageType": {
+      "const": "pong"
+    },
+    "PongMessagePayload": {
+      "type": "object",
+      "properties": {
+        "nonce": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "nonce"
+      ]
+    },
+    "PongMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/PongMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/PongMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "MonitorStartMessageType": {
+      "const": "monitor.start"
+    },
+    "MonitorStartMessagePayload": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "#/definitions/Profile"
+        },
+        "video": {
+          "$ref": "#/definitions/Flag"
+        },
+        "audio": {
+          "$ref": "#/definitions/Flag"
+        }
+      },
+      "required": [
+        "profile",
+        "video",
+        "audio"
+      ]
+    },
+    "MonitorStartMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/MonitorStartMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/MonitorStartMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "MonitorStartedMessageType": {
+      "const": "monitor.started"
+    },
+    "MonitorStartedMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/MonitorStartedMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/Empty"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "MonitorStopMessageType": {
+      "const": "monitor.stop"
+    },
+    "MonitorStopMessagePayload": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/definitions/Text"
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    },
+    "MonitorStopMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/MonitorStopMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/MonitorStopMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "MonitorStoppedMessageType": {
+      "const": "monitor.stopped"
+    },
+    "MonitorStoppedMessagePayload": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/definitions/Text"
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    },
+    "MonitorStoppedMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/MonitorStoppedMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/MonitorStoppedMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "RtcOfferMessageType": {
+      "const": "rtc.offer"
+    },
+    "RtcOfferMessagePayload": {
+      "type": "object",
+      "properties": {
+        "sdp": {
+          "$ref": "#/definitions/Sdp"
+        }
+      },
+      "required": [
+        "sdp"
+      ]
+    },
+    "RtcOfferMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/RtcOfferMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/RtcOfferMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "RtcAnswerMessageType": {
+      "const": "rtc.answer"
+    },
+    "RtcAnswerMessagePayload": {
+      "type": "object",
+      "properties": {
+        "sdp": {
+          "$ref": "#/definitions/Sdp"
+        }
+      },
+      "required": [
+        "sdp"
+      ]
+    },
+    "RtcAnswerMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/RtcAnswerMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/RtcAnswerMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "RtcCandidateMessageType": {
+      "const": "rtc.candidate"
+    },
+    "RtcCandidateMessagePayload": {
+      "type": "object",
+      "properties": {
+        "candidate": {
+          "$ref": "#/definitions/CandidateValue"
+        },
+        "sdpMid": {
+          "$ref": "#/definitions/Mid"
+        },
+        "sdpMLineIndex": {
+          "$ref": "#/definitions/LineIndex"
+        }
+      },
+      "required": [
+        "candidate"
+      ]
+    },
+    "RtcCandidateMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/RtcCandidateMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/RtcCandidateMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "RtcRestartMessageType": {
+      "const": "rtc.restart"
+    },
+    "RtcRestartMessagePayload": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/definitions/Text"
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    },
+    "RtcRestartMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/RtcRestartMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/RtcRestartMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "CameraSwitchMessageType": {
+      "const": "camera.switch"
+    },
+    "CameraSwitchMessagePayload": {
+      "type": "object",
+      "properties": {
+        "facing": {
+          "$ref": "#/definitions/Facing"
+        }
+      },
+      "required": [
+        "facing"
+      ]
+    },
+    "CameraSwitchMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/CameraSwitchMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/CameraSwitchMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "CameraSwitchedMessageType": {
+      "const": "camera.switched"
+    },
+    "CameraSwitchedMessagePayload": {
+      "type": "object",
+      "properties": {
+        "facing": {
+          "$ref": "#/definitions/Facing"
+        }
+      },
+      "required": [
+        "facing"
+      ]
+    },
+    "CameraSwitchedMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/CameraSwitchedMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/CameraSwitchedMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "CameraCaptureMessageType": {
+      "const": "camera.capture"
+    },
+    "CameraCaptureMessagePayload": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "CameraCaptureMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/CameraCaptureMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/CameraCaptureMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "CameraCapturedMessageType": {
+      "const": "camera.captured"
+    },
+    "CameraCapturedMessagePayload": {
+      "type": "object",
+      "properties": {
+        "snapshotId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "snapshotId"
+      ]
+    },
+    "CameraCapturedMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/CameraCapturedMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/CameraCapturedMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "AudioTalkMessageType": {
+      "const": "audio.talk"
+    },
+    "AudioTalkMessagePayload": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "$ref": "#/definitions/Flag"
+        }
+      },
+      "required": [
+        "enabled"
+      ]
+    },
+    "AudioTalkMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/AudioTalkMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/AudioTalkMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "AudioTalkedMessageType": {
+      "const": "audio.talked"
+    },
+    "AudioTalkedMessagePayload": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "$ref": "#/definitions/Flag"
+        }
+      },
+      "required": [
+        "enabled"
+      ]
+    },
+    "AudioTalkedMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/AudioTalkedMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/AudioTalkedMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "generation": {
+          "$ref": "#/definitions/Generation"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId",
+        "sessionId",
+        "generation"
+      ]
+    },
+    "DeviceStateMessageType": {
+      "const": "device.state"
+    },
+    "DeviceStateMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/DeviceStateMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/DeviceState"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload"
+      ]
+    },
+    "EventAppendMessageType": {
+      "const": "event.append"
+    },
+    "EventAppendMessagePayload": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/Event"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "event",
+        "serverEpoch"
+      ]
+    },
+    "EventAppendMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/EventAppendMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/EventAppendMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload"
+      ]
+    },
+    "EventSyncMessageType": {
+      "const": "event.sync"
+    },
+    "EventSyncMessagePayload": {
+      "type": "object",
+      "properties": {
+        "afterSeq": {
+          "$ref": "#/definitions/Seq"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "afterSeq",
+        "serverEpoch"
+      ]
+    },
+    "EventSyncMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/EventSyncMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/EventSyncMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "EventBatchMessageType": {
+      "const": "event.batch"
+    },
+    "EventBatchMessagePayload": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "$ref": "#/definitions/Events"
+        },
+        "watermark": {
+          "$ref": "#/definitions/Seq"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "events",
+        "watermark",
+        "serverEpoch"
+      ]
+    },
+    "EventBatchMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/EventBatchMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/EventBatchMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "EventSyncEndMessageType": {
+      "const": "event.syncEnd"
+    },
+    "EventSyncEndMessagePayload": {
+      "type": "object",
+      "properties": {
+        "watermark": {
+          "$ref": "#/definitions/Seq"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "watermark",
+        "serverEpoch"
+      ]
+    },
+    "EventSyncEndMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/EventSyncEndMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/EventSyncEndMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "EventAckMessageType": {
+      "const": "event.ack"
+    },
+    "EventAckMessagePayload": {
+      "type": "object",
+      "properties": {
+        "lastSeq": {
+          "$ref": "#/definitions/Seq"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "lastSeq",
+        "serverEpoch"
+      ]
+    },
+    "EventAckMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/EventAckMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/EventAckMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "EventResetRequiredMessageType": {
+      "const": "event.resetRequired"
+    },
+    "EventResetRequiredMessagePayload": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/definitions/Text"
+        },
+        "oldestSeq": {
+          "$ref": "#/definitions/Seq"
+        },
+        "serverEpoch": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "reason",
+        "oldestSeq",
+        "serverEpoch"
+      ]
+    },
+    "EventResetRequiredMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/EventResetRequiredMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/EventResetRequiredMessagePayload"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload",
+        "requestId"
+      ]
+    },
+    "ErrorMessageType": {
+      "const": "error"
+    },
+    "ErrorMessage": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/definitions/Version"
+        },
+        "type": {
+          "$ref": "#/definitions/ErrorMessageType"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "ts": {
+          "$ref": "#/definitions/Timestamp"
+        },
+        "payload": {
+          "$ref": "#/definitions/ErrorBody"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "ts",
+        "payload"
+      ]
+    },
+    "Message": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/AuthMessage"
+        },
+        {
+          "$ref": "#/definitions/AuthOkMessage"
+        },
+        {
+          "$ref": "#/definitions/PingMessage"
+        },
+        {
+          "$ref": "#/definitions/PongMessage"
+        },
+        {
+          "$ref": "#/definitions/MonitorStartMessage"
+        },
+        {
+          "$ref": "#/definitions/MonitorStartedMessage"
+        },
+        {
+          "$ref": "#/definitions/MonitorStopMessage"
+        },
+        {
+          "$ref": "#/definitions/MonitorStoppedMessage"
+        },
+        {
+          "$ref": "#/definitions/RtcOfferMessage"
+        },
+        {
+          "$ref": "#/definitions/RtcAnswerMessage"
+        },
+        {
+          "$ref": "#/definitions/RtcCandidateMessage"
+        },
+        {
+          "$ref": "#/definitions/RtcRestartMessage"
+        },
+        {
+          "$ref": "#/definitions/CameraSwitchMessage"
+        },
+        {
+          "$ref": "#/definitions/CameraSwitchedMessage"
+        },
+        {
+          "$ref": "#/definitions/CameraCaptureMessage"
+        },
+        {
+          "$ref": "#/definitions/CameraCapturedMessage"
+        },
+        {
+          "$ref": "#/definitions/AudioTalkMessage"
+        },
+        {
+          "$ref": "#/definitions/AudioTalkedMessage"
+        },
+        {
+          "$ref": "#/definitions/DeviceStateMessage"
+        },
+        {
+          "$ref": "#/definitions/EventAppendMessage"
+        },
+        {
+          "$ref": "#/definitions/EventSyncMessage"
+        },
+        {
+          "$ref": "#/definitions/EventBatchMessage"
+        },
+        {
+          "$ref": "#/definitions/EventSyncEndMessage"
+        },
+        {
+          "$ref": "#/definitions/EventAckMessage"
+        },
+        {
+          "$ref": "#/definitions/EventResetRequiredMessage"
+        },
+        {
+          "$ref": "#/definitions/ErrorMessage"
+        }
+      ]
+    }
+  }
+}

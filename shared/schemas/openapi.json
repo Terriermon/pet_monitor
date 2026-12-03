@@ -1,0 +1,1046 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pet Monitor HTTP",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "最小健康状态",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/Health"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "public",
+        "x-priority": "P0"
+      }
+    },
+    "/pairings/consume": {
+      "post": {
+        "summary": "本地 Owner 确认后原子兑换一次性 token",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "浏览器设置 pm_grant；原生签发长期凭证。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/PairingGrant"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "浏览器专用，Secure、HttpOnly、SameSite=Strict；原生仅返回 JSON 凭证。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_MESSAGE / UNKNOWN_COMMAND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "MESSAGE_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "public",
+        "x-priority": "P0",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./protocol.schema.json#/definitions/PairingRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/session": {
+      "post": {
+        "summary": "使用长期凭证签发短期会话",
+        "security": [
+          {},
+          {
+            "grantCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "浏览器设置 pm_session；原生返回 bearer token。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/SessionReply"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "浏览器专用，Secure、HttpOnly、SameSite=Strict；原生仅返回 JSON 凭证。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_MESSAGE / UNKNOWN_COMMAND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "MESSAGE_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "credential-holder",
+        "x-priority": "P0",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./protocol.schema.json#/definitions/SessionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "使用长期凭证签发短期会话",
+        "security": [
+          {},
+          {
+            "grantCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "浏览器设置 pm_session；原生返回 bearer token。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/SessionReply"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "浏览器专用，Secure、HttpOnly、SameSite=Strict；原生仅返回 JSON 凭证。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_MESSAGE / UNKNOWN_COMMAND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "MESSAGE_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "credential-holder",
+        "x-priority": "P0",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./protocol.schema.json#/definitions/SessionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/device": {
+      "get": {
+        "summary": "设备身份与能力",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/Device"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P0"
+      }
+    },
+    "/device/state": {
+      "get": {
+        "summary": "设备最近状态",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/DeviceState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P0"
+      }
+    },
+    "/events": {
+      "get": {
+        "summary": "按 seq 升序；同轮分页使用首次返回的 watermark",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "afterSeq",
+            "in": "query",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Seq"
+            },
+            "required": true
+          },
+          {
+            "name": "serverEpoch",
+            "in": "query",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Id"
+            },
+            "required": true
+          },
+          {
+            "name": "watermark",
+            "in": "query",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Seq"
+            },
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 100
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/EventPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_MESSAGE / UNKNOWN_COMMAND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "DEVICE_BUSY / SESSION_CONFLICT / RESET_REQUIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P1",
+        "x-capability": "events"
+      }
+    },
+    "/events/snapshot": {
+      "get": {
+        "summary": "同一事务中的事件、录像索引与游标",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/Snapshot"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P1",
+        "x-capability": "events"
+      }
+    },
+    "/recordings": {
+      "get": {
+        "summary": "录像索引分页",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Label"
+            },
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 100
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/RecordingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_MESSAGE / UNKNOWN_COMMAND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P1",
+        "x-capability": "recordings"
+      }
+    },
+    "/recordings/{id}/content": {
+      "get": {
+        "summary": "按不透明文件 ID 下载 MP4",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Id"
+            },
+            "required": true
+          },
+          {
+            "name": "Range",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "完整内容",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Accept-Ranges": {
+                "description": "bytes",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "单个字节范围",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Range": {
+                "description": "bytes start-end/length",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Accept-Ranges": {
+                "description": "bytes",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SESSION_NOT_FOUND / FILE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "RANGE_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            },
+            "headers": {
+              "Content-Range": {
+                "description": "bytes */length",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P1",
+        "x-capability": "recordings"
+      }
+    },
+    "/recordings/{id}/thumbnail": {
+      "get": {
+        "summary": "按不透明 ID 读取 JPEG",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Id"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "图像",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SESSION_NOT_FOUND / FILE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P1",
+        "x-capability": "recordings"
+      }
+    },
+    "/snapshots/{id}": {
+      "get": {
+        "summary": "按不透明 ID 读取 JPEG",
+        "security": [
+          {
+            "bearerSession": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/Id"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "图像",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_REQUIRED / TOKEN_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SESSION_NOT_FOUND / FILE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "viewer",
+        "x-priority": "P0",
+        "x-capability": "capture"
+      }
+    },
+    "/ws": {
+      "get": {
+        "summary": "升级后 5 秒内完成鉴权，浏览器握手验证 Origin",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols；见 asyncapi.json"
+          },
+          "403": {
+            "description": "FORBIDDEN / PAIRING_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "PROTOCOL_UNSUPPORTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./protocol.schema.json#/definitions/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-role": "pre-auth",
+        "x-priority": "P0"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerSession": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "pm_session"
+      },
+      "grantCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "pm_grant"
+      },
+      "csrfHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token"
+      }
+    }
+  }
+}

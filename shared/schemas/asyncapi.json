@@ -1,0 +1,640 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Pet Monitor WebSocket (Android host)",
+    "version": "1.0.0"
+  },
+  "defaultContentType": "application/json",
+  "channels": {
+    "signaling": {
+      "address": "/api/v1/ws",
+      "x-max-utf8-bytes": 131072,
+      "messages": {
+        "AuthMessage": {
+          "name": "auth",
+          "x-priority": "P0",
+          "x-min-role": "public",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/AuthMessage"
+            }
+          }
+        },
+        "AuthOkMessage": {
+          "name": "auth.ok",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/AuthOkMessage"
+            }
+          }
+        },
+        "PingMessage": {
+          "name": "ping",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/PingMessage"
+            }
+          }
+        },
+        "PongMessage": {
+          "name": "pong",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/PongMessage"
+            }
+          }
+        },
+        "MonitorStartMessage": {
+          "name": "monitor.start",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/MonitorStartMessage"
+            }
+          }
+        },
+        "MonitorStartedMessage": {
+          "name": "monitor.started",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/MonitorStartedMessage"
+            }
+          }
+        },
+        "MonitorStopMessage": {
+          "name": "monitor.stop",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/MonitorStopMessage"
+            }
+          }
+        },
+        "MonitorStoppedMessage": {
+          "name": "monitor.stopped",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/MonitorStoppedMessage"
+            }
+          }
+        },
+        "RtcOfferMessage": {
+          "name": "rtc.offer",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/RtcOfferMessage"
+            }
+          }
+        },
+        "RtcAnswerMessage": {
+          "name": "rtc.answer",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/RtcAnswerMessage"
+            }
+          }
+        },
+        "RtcCandidateMessage": {
+          "name": "rtc.candidate",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/RtcCandidateMessage"
+            }
+          }
+        },
+        "RtcRestartMessage": {
+          "name": "rtc.restart",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/RtcRestartMessage"
+            }
+          }
+        },
+        "CameraSwitchMessage": {
+          "name": "camera.switch",
+          "x-priority": "P0",
+          "x-min-role": "operator",
+          "x-capability": "switchCamera",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/CameraSwitchMessage"
+            }
+          }
+        },
+        "CameraSwitchedMessage": {
+          "name": "camera.switched",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "x-capability": "switchCamera",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/CameraSwitchedMessage"
+            }
+          }
+        },
+        "CameraCaptureMessage": {
+          "name": "camera.capture",
+          "x-priority": "P0",
+          "x-min-role": "operator",
+          "x-capability": "capture",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/CameraCaptureMessage"
+            }
+          }
+        },
+        "CameraCapturedMessage": {
+          "name": "camera.captured",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "x-capability": "capture",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/CameraCapturedMessage"
+            }
+          }
+        },
+        "AudioTalkMessage": {
+          "name": "audio.talk",
+          "x-priority": "P0",
+          "x-min-role": "operator",
+          "x-capability": "talk",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/AudioTalkMessage"
+            }
+          }
+        },
+        "AudioTalkedMessage": {
+          "name": "audio.talked",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "x-capability": "talk",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/AudioTalkedMessage"
+            }
+          }
+        },
+        "DeviceStateMessage": {
+          "name": "device.state",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/DeviceStateMessage"
+            }
+          }
+        },
+        "EventAppendMessage": {
+          "name": "event.append",
+          "x-priority": "P1",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/EventAppendMessage"
+            }
+          }
+        },
+        "EventSyncMessage": {
+          "name": "event.sync",
+          "x-priority": "P1",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/EventSyncMessage"
+            }
+          }
+        },
+        "EventBatchMessage": {
+          "name": "event.batch",
+          "x-priority": "P1",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/EventBatchMessage"
+            }
+          }
+        },
+        "EventSyncEndMessage": {
+          "name": "event.syncEnd",
+          "x-priority": "P1",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/EventSyncEndMessage"
+            }
+          }
+        },
+        "EventAckMessage": {
+          "name": "event.ack",
+          "x-priority": "P1",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/EventAckMessage"
+            }
+          }
+        },
+        "EventResetRequiredMessage": {
+          "name": "event.resetRequired",
+          "x-priority": "P1",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/EventResetRequiredMessage"
+            }
+          }
+        },
+        "ErrorMessage": {
+          "name": "error",
+          "x-priority": "P0",
+          "x-min-role": "viewer",
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "$ref": "./protocol.schema.json#/definitions/ErrorMessage"
+            }
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "receiveAuthMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/AuthMessage"
+        }
+      ]
+    },
+    "sendAuthOkMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/AuthOkMessage"
+        }
+      ]
+    },
+    "sendPingMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/PingMessage"
+        }
+      ]
+    },
+    "receivePingMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/PingMessage"
+        }
+      ]
+    },
+    "sendPongMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/PongMessage"
+        }
+      ]
+    },
+    "receivePongMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/PongMessage"
+        }
+      ]
+    },
+    "receiveMonitorStartMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/MonitorStartMessage"
+        }
+      ]
+    },
+    "sendMonitorStartedMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/MonitorStartedMessage"
+        }
+      ]
+    },
+    "sendMonitorStopMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/MonitorStopMessage"
+        }
+      ]
+    },
+    "receiveMonitorStopMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/MonitorStopMessage"
+        }
+      ]
+    },
+    "sendMonitorStoppedMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/MonitorStoppedMessage"
+        }
+      ]
+    },
+    "sendRtcOfferMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/RtcOfferMessage"
+        }
+      ]
+    },
+    "receiveRtcAnswerMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/RtcAnswerMessage"
+        }
+      ]
+    },
+    "sendRtcCandidateMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/RtcCandidateMessage"
+        }
+      ]
+    },
+    "receiveRtcCandidateMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/RtcCandidateMessage"
+        }
+      ]
+    },
+    "receiveRtcRestartMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/RtcRestartMessage"
+        }
+      ]
+    },
+    "receiveCameraSwitchMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/CameraSwitchMessage"
+        }
+      ]
+    },
+    "sendCameraSwitchedMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/CameraSwitchedMessage"
+        }
+      ]
+    },
+    "receiveCameraCaptureMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/CameraCaptureMessage"
+        }
+      ]
+    },
+    "sendCameraCapturedMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/CameraCapturedMessage"
+        }
+      ]
+    },
+    "receiveAudioTalkMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/AudioTalkMessage"
+        }
+      ]
+    },
+    "sendAudioTalkedMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/AudioTalkedMessage"
+        }
+      ]
+    },
+    "sendDeviceStateMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/DeviceStateMessage"
+        }
+      ]
+    },
+    "sendEventAppendMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/EventAppendMessage"
+        }
+      ]
+    },
+    "receiveEventSyncMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/EventSyncMessage"
+        }
+      ]
+    },
+    "sendEventBatchMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/EventBatchMessage"
+        }
+      ]
+    },
+    "sendEventSyncEndMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/EventSyncEndMessage"
+        }
+      ]
+    },
+    "receiveEventAckMessage": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/EventAckMessage"
+        }
+      ]
+    },
+    "sendEventResetRequiredMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/EventResetRequiredMessage"
+        }
+      ]
+    },
+    "sendErrorMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/signaling"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/signaling/messages/ErrorMessage"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+name: pet_monitor_workspace
+publish_to: none
+environment:
+  sdk: '>=3.12.1 <4.0.0'
+workspace:
+  - apps/flutter_app
+  - packages/dart/monitor_protocol
+dev_dependencies:
+  melos: ^7.0.0
+melos:
+  name: pet_monitor
