@@ -11,7 +11,7 @@ class PetMonitorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Pet Monitor',
+      title: '瞄一眼',
       theme: ThemeData(colorSchemeSeed: const Color(0xff376755)),
       home: const CallHome(),
     );

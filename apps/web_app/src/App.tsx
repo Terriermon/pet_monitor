@@ -246,7 +246,7 @@ export function App() {
           <span aria-hidden="true" className="brand-icon">
             ◉
           </span>{' '}
-          Pet Monitor
+          瞄一眼
         </span>
         {signed && (
           <button className="quiet" onClick={logout}>

@@ -60,7 +60,7 @@ class CallService : Service() {
         val ongoing = builder("calls_online").setContentIntent(open)
             .setSmallIcon(android.R.drawable.sym_call_incoming).setOngoing(true).setOnlyAlertOnce(true)
         if (current.phase == "idle") {
-            ongoing.setContentTitle("Pet Monitor 通话待机")
+            ongoing.setContentTitle("${getString(R.string.app_name)} 通话待机")
                 .setContentText(if (current.auto) "来电将自动接听" else "等待来电")
         } else {
             ongoing.setContentTitle(current.peer)

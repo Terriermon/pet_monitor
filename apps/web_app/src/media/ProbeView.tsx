@@ -91,7 +91,7 @@ export function ProbeView() {
   }
 
   return <main>
-    <header><span className="brand-mark" aria-hidden="true">◉</span> Pet Monitor</header>
+    <header><span className="brand-mark" aria-hidden="true">◉</span> 瞄一眼</header>
     <h1>实时监控</h1>
     <div className="dashboard">
       <section className="monitor">

@@ -576,7 +576,7 @@ class _CallHomeState extends State<CallHome> with WidgetsBindingObserver {
           children: [
             Icon(Icons.pets),
             SizedBox(width: 10),
-            Text('Pet Monitor'),
+            Text('瞄一眼'),
           ],
         ),
         actions: [

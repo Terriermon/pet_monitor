@@ -135,7 +135,7 @@ class MonitorService : Service() {
         } else Notification.Builder(this)
         val stop = PendingIntent.getService(this, 1, Intent(this, MonitorService::class.java).setAction("stop"), PendingIntent.FLAG_IMMUTABLE)
         val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        return builder.setSmallIcon(android.R.drawable.ic_menu_camera).setContentTitle("Pet Monitor 正在监控")
+        return builder.setSmallIcon(android.R.drawable.ic_menu_camera).setContentTitle("${getString(R.string.app_name)} 正在监控")
             .setContentText(if (share) "已允许测试查看端连接" else if (audio) "相机和麦克风已启用" else "相机已启用，仅统计采集帧")
             .setContentIntent(open).addAction(android.R.drawable.ic_delete, "停止监控", stop)
             .setOngoing(true).build()

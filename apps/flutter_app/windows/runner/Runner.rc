@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "app.petmonitor" "\0"
-            VALUE "FileDescription", "pet_monitor" "\0"
+            VALUE "FileDescription", "瞄一眼" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "pet_monitor" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 app.petmonitor. All rights reserved." "\0"
             VALUE "OriginalFilename", "pet_monitor.exe" "\0"
-            VALUE "ProductName", "pet_monitor" "\0"
+            VALUE "ProductName", "瞄一眼" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
